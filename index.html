@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi proyecto</title>
+    <title>Nailbook Pro</title>
     <link rel="stylesheet" href="./index.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,9 @@
                 Tus clientes reservan solas, tú solo trabajas.
                 
             </p>
-            <button class="btn-like">Obtener mi Agenda Web Automatizada</button>
+            <button class="btn-like" onclick="redirigirAWhatsapp()">
+                Obtener mi Agenda Web Automatizada
+            </button>
         </div>   
         
         <div>
@@ -72,5 +74,20 @@
     <footer>
         <p class="text-footer">© 2024 NailBook Pro - Todos los derechos reservados</p>
     </footer>
+    <script>
+        function redirigirAWhatsapp() {
+            // Tu número de WhatsApp con código de país y área (sin + ni guiones)
+            const numero = "59896181901"; 
+            
+            // El mensaje predefinido (puedes usar espacios, JavaScript lo codifica)
+            const mensaje = "Hola, me interesa la agenda web automatizada de NailBook Pro.";
+            
+            // Construcción de la URL
+            const url = `https://wa.me/${numero}?text=${mensaje}`;
+            
+            // Redirecciona a la URL
+            window.location.href = url;
+        }
+    </script>
 </body>
 </html>
