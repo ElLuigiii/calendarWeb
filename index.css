@@ -190,3 +190,16 @@ background: radial-gradient(circle,rgba(255, 255, 255, 1) 6%, rgba(176, 124, 118
     /* Importante para contener el texto: */
     overflow: hidden; 
 }
+
+footer{
+    background-image: radial-gradient(
+        circle at center, 
+        rgb(205, 154, 148) 0%,   /* Centro: Un tono más luz */
+        rgb(176, 124, 118) 100%  /* Bordes: Tu color Rose Gold original */
+    );
+}
+.text-footer{
+    text-align: center;
+    color: white;
+    padding: 15px 0;
+}
