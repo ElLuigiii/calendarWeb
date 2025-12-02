@@ -1,0 +1,192 @@
+/* 
+colo principal: #FFF1F2
+color secundario: #B07C76
+*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    
+}
+nav {
+        color: black;
+    /* padding: 0.5rem; */
+    display: flex;
+    justify-content: center;
+    /* align-items: center; */
+    position: fixed;
+    background: #ffffffa6;
+    width: 100%;
+    z-index: 1;
+}
+nav span{
+    color: #B07C76;
+}
+.cont-ppal{
+    background: linear-gradient(145deg, #FFFCFC, #EEEAEC);
+    padding: 4% 10%;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(145deg, #FFFCFC, #EEEAEC);
+}
+h1, h2, h3{
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600
+}
+p{
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400; /* Regular */
+}
+#title-ppal{
+    font-size: 2.2rem;
+    text-align: center;
+    margin-top: 6vh;
+    /* font-size: 100%; */
+    font-weight: 600;
+    letter-spacing: 0px;
+    line-height: 2.2rem;
+    text-shadow: 5px 3px 5px white;
+}
+.text-ppal{
+    text-align: center;
+    margin-top: 2%;
+    font-size: 16px
+}
+.btn-like{
+    /*
+    display: block;
+    margin: 3% auto;
+    padding: 3% 3%;
+    background: #FFF;
+background: radial-gradient(circle,rgba(255, 255, 255, 1) 6%, rgba(176, 124, 118, 1) 44%);
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    */ 
+    /* 1. Forma y Texto */
+    display: inline-block;       /* Para que respete el padding */
+    padding: 15px 35px;          /* Espacio interior: cómodo para dedos en móvil */
+    border-radius: 50px;         /* Bordes totalmente redondos (Pill shape) */
+    text-decoration: none;       /* Quitar el subrayado del link */
+    color: #ffffff;              /* Texto blanco */
+    font-weight: 600;            /* Letra un poco gruesa (SemiBold) */
+    font-size: 1.1rem;           /* Tamaño legible */
+    border: none;                /* Sin borde negro por defecto */
+    cursor: pointer;             /* Manito al pasar el mouse */
+
+    /* 2. EL GRADIENTE RADIAL (El truco del brillo) */
+    /* Color de respaldo por si falla el gradiente */
+    background-color: rgb(176, 124, 118); 
+    
+    /* El gradiente: Del centro (más claro) hacia afuera (tu color base) */
+    background-image: radial-gradient(
+        circle at center, 
+        rgb(205, 154, 148) 0%,   /* Centro: Un tono más luz */
+        rgb(176, 124, 118) 100%  /* Bordes: Tu color Rose Gold original */
+    );
+
+    /* 3. Sombra y Transición (Para que se vea 'flotando') */
+    box-shadow: 0 4px 15px rgba(176, 124, 118, 0.4); /* Sombra suave del mismo color */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+}
+.btn-like:hover {
+    transform: translateY(-3px); /* El botón sube un poquito */
+    box-shadow: 0 8px 25px rgba(176, 124, 118, 0.6); /* La sombra crece */
+    
+    /* Hacemos el gradiente un pelín más brillante al interactuar */
+    background-image: radial-gradient(
+        circle at center, 
+        rgb(215, 164, 158) 0%, 
+        rgb(186, 134, 128) 100%
+    );
+}
+#img-pc{
+    width: 100%;
+    object-fit: cover;
+    height: 30vh;
+}
+.all-info, .section-info{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 5%;
+    gap: 3%; 
+}
+.all-info{
+    text-align: center;
+    padding: 40px 10%;
+}
+.section-info{
+    margin-bottom: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Para una transición suave */
+    padding: 20px;
+    border-radius: 10px; /* Bordes suaves para el efecto visual */
+}
+.section-info:hover {
+    transform: translateY(-5px); /* Se eleva la tarjeta */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); /* Sombra elegante */
+}
+.icon-rose-gold {
+    /* Usamos tu color RGB del Rose Gold */
+    color: rgb(176, 124, 118); 
+    
+    /* Tamaño del ícono, ajústalo si es necesario */
+    font-size: 3rem; 
+    
+    /* Margen para separarlo del texto de la descripción */
+    margin-bottom: 10px;
+}
+#title-info {
+    /* Título "Por qué necesitas esto" */
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0; /* Empieza transparente */
+        transform: translateY(20px); /* Empieza 20px más abajo */
+    }
+    to {
+        opacity: 1; /* Termina visible */
+        transform: translateY(0); /* Termina en su posición original */
+    }
+}
+
+/* 2. Aplicación a los Elementos */
+#title-ppal, .text-ppal, .btn-like {
+    /* Estado inicial: Invisible y no animado */
+    opacity: 0;
+    /* Aplica la animación */
+    animation: fadeInUp 0.7s ease-out forwards;
+}
+
+/* 3. Retrasos para un efecto escalonado (Staggered Effect) */
+#title-ppal {
+    animation-delay: 0.1s; /* Aparece primero */
+}
+
+.text-ppal {
+    animation-delay: 0.4s; /* Aparece después del título */
+}
+
+.btn-like {
+    animation-delay: 0.7s; /* Aparece último para enfocarse en el CTA */
+}
+
+/* Asegúrate de que el contenedor principal permita el movimiento */
+.cont-ppal {
+    /* Si has cambiado el fondo, aquí va el nuevo degradado. Ejemplo: */
+    background: linear-gradient(145deg, #FFFCFC, #EEEAEC);
+    /* Importante para contener el texto: */
+    overflow: hidden; 
+}
